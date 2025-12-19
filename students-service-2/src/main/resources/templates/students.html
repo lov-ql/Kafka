@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+</head>
+<body>
+<h1>Students</h1>
+
+<form th:action="@{/}" method="get">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name"
+           th:value="${name}">
+    <label for="hobby">Hobby:</label>
+    <input type="text" id="hobby" name="hobby"
+           th:value="${hobby}">
+    <button type="submit">Filter</button>
+    <a th:href="@{/}">Reset</a>
+</form>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>First name</th>
+        <th>Second name</th>
+        <th>Age</th>
+        <th>Hobbies</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="s : ${students}">
+        <td th:text="${s.firstName}">First</td>
+        <td th:text="${s.secondName}">Second</td>
+        <td th:text="${s.age}">0</td>
+        <td th:text="${#strings.listJoin(s.hobbies.![name], ', ')}">Hobby</td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h2>Add student</h2>
+<form th:action="@{/students}" method="post">
+    <label for="firstName">First name:</label>
+    <input type="text" id="firstName" name="firstName" required>
+
+    <label for="secondName">Second name:</label>
+    <input type="text" id="secondName" name="secondName" required>
+
+    <label for="age">Age:</label>
+    <input type="number" id="age" name="age" required>
+
+    <label for="hobbies">Hobbies (comma-separated):</label>
+    <input type="text" id="hobbies" name="hobbies">
+
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
